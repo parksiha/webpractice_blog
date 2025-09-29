@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>POST DETAIL</title>
+</head>
+<body>
+  <div>
+    <h1> POST DETAIL</h1>
+  </div>
+  <div>
+    {% if post %}
+      <div>{{ post.title }}</div>
+      <div>{{ post.content | linebreaksbr }}</div>
+
+      {% if post.thumbnail %}
+        <div>
+          <img src="{{ post.thumbnail.url }}">
+        </div>
+      {% endif %}
+
+      <!-- comment(댓글) -->
+      <ul>
+        {% for comment in post.comment_set.all %}
+          <li>{{ comment.content }}</li>
+        {% empty %}
+          <li>아직 댓글이 없습니다.</li>
+        {% endfor %}
+      </ul>
+         <form method="POST">
+            {% csrf_token %}
+            <div>
+              <label>댓글</label>
+              <textarea name="content" cols="20" rows="5"></textarea>
+            </div><br>
+            <button type="submit">댓글달기</button>
+          </form>
+    {% endif %}
+  </div>
+    <h3><a href="/posts/">목록</a></h3>
+</body>
+</html>

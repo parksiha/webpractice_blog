@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>POST ADD</title>
+</head>
+<body>
+  <h1>POST ADD</h1>
+
+  <div>
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div>
+        <label>제목</label>
+        <input type="text" name="title">
+      </div><br>
+      <div>
+        <label>내용</label>
+        <textarea name="content" cols="30" rows="10"></textarea>
+      </div><br>
+      <div>
+        <label>썸네일</label>
+        <input type="file" name="thumbnail">
+      </div>
+      <button type="submit">등록</button>
+    </form>
+  </div>
+</body>
+</html>
